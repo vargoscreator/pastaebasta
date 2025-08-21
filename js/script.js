@@ -62,42 +62,29 @@ document.addEventListener('DOMContentLoaded', function () {
         ease: "power2.out"
     });
 
-    const heroImages = document.querySelectorAll(".hero__image img");
-    const heroImage = document.querySelector(".hero__image");
+    const images = document.querySelectorAll(".hero__image img");
     let current = 0;
-    gsap.set(heroImages, { opacity: 0 });
-    gsap.set(heroImages[0], { opacity: 1 });
-    function showNextImage() {
-        const prev = heroImages[current];
-        current = (current + 1) % heroImages.length;
-        const next = heroImages[current];
-        const tl = gsap.timeline();
-        tl.to(heroImage, {
-            scale: 0.9,
-            opacity: 0,
-            duration: 1.5,
-            ease: "power2.inOut",
-            onComplete: () => {
-                gsap.set(prev, { opacity: 0 });
-                gsap.set(next, { opacity: 1 });
-            }
-        });
-        tl.to(heroImage, {
-            scale: 1,
-            opacity: 1,
-            duration: 1.5,
-            ease: "power2.inOut"
-        });
+    function showImage(index) {
+        images[index].style.opacity = 1;
+        images[index].style.transform = "translate(-50%, -50%) scale(1)";
     }
-    let sliderInterval;
-    function startSlider() {
+    function hideImage(index) {
+        images[index].style.opacity = 0;
+        images[index].style.transform = "translate(-50%, -50%) scale(0.8)";
+    }
+    function nextImage() {
+        hideImage(current);
+        current = (current + 1) % images.length;
         setTimeout(() => {
-            showNextImage();
-            sliderInterval = setInterval(showNextImage, 5000);
-        }, 2000);
+            showImage(current);
+        }, 1800);
     }
-    gsap.fromTo(heroImage,
-        { scale: 0.5, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.8, ease: "power2.out", onComplete: startSlider }
-    );
+    setTimeout(() => {
+        showImage(current);
+        setInterval(() => {
+            nextImage();
+        }, 6000);
+
+    }, 100);
+
 });

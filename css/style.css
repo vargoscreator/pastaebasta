@@ -223,20 +223,19 @@ main.main{
     max-width: 20.1vw;
     min-width: 250px;
 }
+.hero__logo img{
+    width: 100%;
+}
 .hero__image{
     width: 100%;
     height: auto;
-    -webkit-mask: url('../img/bg.svg') no-repeat center / contain;
-    mask: url('../img/bg.svg') no-repeat center / contain;
-    display: flex;
-    align-items: center;
-    max-width: 44.07vw;
+    max-width: 48.07vw;
     min-width: 359px;
-    margin-top: -2.8vw;
-    margin-bottom: -30px;
+    margin-top: -6vw;
     overflow: hidden;
     display: flex;
     align-items: center;
+    justify-content: center;
     position: relative;
     height: auto;
     min-height: 42.29vw;
@@ -245,16 +244,14 @@ main.main{
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
     object-position: center;
     opacity: 0;
-    will-change: transform, opacity;
+    transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity 1.8s ease, transform 1.8s ease;
 }
-
-
 .hero__btn{
     width: 100%;
     max-width: 19.43vw;
@@ -265,7 +262,7 @@ main.main{
 }
 .hero__content{
     max-width: 23.68vw;
-    margin: -1.56vw auto 0;
+    margin: -1vw auto 0;
     min-width: 227px;
 }
 .hero__title {
@@ -521,8 +518,11 @@ main.main{
     }
 }
 @media (max-width: 767px) {
-
+    .designed{
+        top: 70vw;
+        bottom: initial;
+    }
 }
 @media (max-width: 479px) {
-
+    
 }
